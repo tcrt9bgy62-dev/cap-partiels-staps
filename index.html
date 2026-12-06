@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172033">
+<title>STAPS — Cap Partiels</title>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--ink:#172033;--muted:#687386;--line:#e6e9ef;--blue:#5269c9;--lav:#eef0ff;--green:#21845b;--orange:#b56b24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#172033;color:#fff;padding:26px 18px 24px;border-radius:0 0 25px 25px}
+.wrap{max-width:760px;margin:auto;padding:0 15px}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#b9c3e8;font-weight:700}
+h1{font-size:29px;line-height:1.08;margin:9px 0 8px}header p{margin:0;color:#d4d9e8;font-size:14px}
+.progressbox{margin-top:19px;background:#ffffff16;border:1px solid #ffffff20;border-radius:16px;padding:13px}
+.prow{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;color:#e9ecf6}
+.track{height:9px;background:#ffffff2b;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:#9bd8ba;border-radius:99px;transition:width .2s}
+main{padding:18px 0 45px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:17px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px}
+.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--muted);padding:9px 13px;border-radius:99px;white-space:nowrap;font-weight:650}
+.tabs button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.notice{background:#fff8e9;border:1px solid #f1dfb8;color:#75501d;border-radius:14px;padding:12px 14px;font-size:13px;margin:5px 0 16px}
+.weektitle{display:flex;align-items:flex-end;justify-content:space-between;margin:9px 2px 12px}
+.weektitle h2{font-size:21px;margin:0}.weektitle small{color:var(--muted)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:17px;margin-bottom:11px;overflow:hidden}
+.dayhead{display:flex;justify-content:space-between;align-items:center;padding:13px 15px 9px}
+.dayhead h3{margin:0;font-size:16px}.dayhead small{color:var(--muted)}
+.tag{font-size:10px;font-weight:750;letter-spacing:.04em;padding:4px 8px;border-radius:99px;background:var(--lav);color:#4859b3}
+.tag.off{background:#f0f1f4;color:#737b89}.tag.flex{background:#fff2e5;color:#995b1b}
+.tasks{padding:0 14px 12px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #f0f1f4}
+.task input{appearance:none;flex:none;width:21px;height:21px;border:1.7px solid #b8c0ce;border-radius:7px;margin:1px 0 0;cursor:pointer;background:#fff}
+.task input:checked{background:var(--green);border-color:var(--green)}
+.task input:checked:after{content:"✓";display:block;color:white;text-align:center;font-weight:800;line-height:18px}
+.task label{flex:1;cursor:pointer}.task strong{display:block;font-size:14px}.task em{font-style:normal;color:var(--muted);font-size:12px;display:block;margin-top:2px}
+.task.done label strong{text-decoration:line-through;color:#89919e}.task.done label em{opacity:.7}
+.empty{padding:18px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:15px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 12px 28px}
+.actions{display:flex;gap:8px;margin:14px 0}.actions button{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--ink);font-weight:650}
+@media(min-width:650px){header{padding-top:34px}.stats{gap:13px}.stat{padding:15px}.dayhead{padding:15px 18px 10px}.tasks{padding:0 18px 14px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#18243b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cap Partiels">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">STAPS L1 · objectif partiels</div>
+<h1>Cap Partiels ✨</h1>
+<p>Un planning réaliste, des petites victoires et le droit de souffler.</p>
+<div class="progressbox">
+ <div class="prow"><span>Progression générale</span><strong id="percent">0 %</strong></div>
+ <div class="track"><div class="fill" id="bar"></div></div>
+ <div class="prow" style="margin:8px 0 0"><span id="donecount">0 tâche terminée</span><span id="totalcount">0 au total</span></div>
+</div>
+</div></header>
+<main class="wrap">
+<div class="stats">
+ <div class="stat"><b>5</b><span>UE à préparer</span></div>
+ <div class="stat"><b>4 h</b><span>objectif indicatif / jour</span></div>
+ <div class="stat"><b>1 h</b><span>C2C en option</span></div>
+</div>
+<div class="notice"><strong>Règle importante :</strong> les horaires sont flexibles. Commence quand tu es suffisamment réveillée : vise deux blocs de travail, avec une vraie pause entre les deux. Une session faite vaut mieux qu'une journée abandonnée.</div>
+<div class="tabs" id="tabs">
+ <button class="active" data-week="0">Tout voir</button>
+ <button data-week="1">7–13 déc.</button>
+ <button data-week="2">14–20 déc.</button>
+ <button data-week="3">21–27 déc.</button>
+ <button data-week="4">28 déc.–3 jan.</button>
+ <button data-week="5">4–7 jan.</button>
+</div>
+<div class="weektitle"><h2 id="weekheading">Toutes les semaines</h2><small id="weekhint">Coche au fur et à mesure</small></div>
+<div id="schedule"></div>
+<div class="actions">
+ <button id="showall">Afficher tout</button>
+ <button id="reset">Réinitialiser les cases</button>
+</div>
+<footer>Ton avancement est sauvegardé sur cet appareil dans ce navigateur. Tu peux modifier le planning avec nous au fil des semaines.</footer>
+</main>
+<script>
+const days = [
+{w:1,date:"Lundi 7 décembre",kind:"Révisions",tasks:[
+["UE4 · Encadrement institutionnel","Comprendre le plan du cours et repérer les grands organismes · 2 h"],
+["UE4 · Encadrement institutionnel","Faire une première fiche synthétique · 1 à 2 h"]]},
+{w:1,date:"Mardi 8 décembre",kind:"Révisions",tasks:[
+["UE4 · Encadrement institutionnel","Apprendre une première partie puis la restituer à voix haute · 2 h"],
+["UE4 · Encadrement institutionnel","Questions-réponses et mémorisation · 1 à 2 h"]]},
+{w:1,date:"Mercredi 9 décembre",kind:"Révisions",tasks:[
+["UE4 · Encadrement institutionnel","Terminer le résumé et apprendre les parties restantes · 2 h"],
+["UE4 · Encadrement institutionnel","Récitation sans regarder le cours · 1 h"]]},
+{w:1,date:"Jeudi 10 décembre",kind:"Révisions",tasks:[
+["UE4 · Culture numérique","Session avec ta mère : bases ordinateur et outils du cours · 1 h 30 à 2 h"],
+["UE4 · Culture numérique","Préparer la fiche autorisée et revoir les notions · 1 à 2 h"]]},
+{w:1,date:"Vendredi 11 décembre",kind:"Foot le soir",tasks:[
+["UE2 · Arthrologie","Introduction et généralités : comprendre puis réciter · 1 h 30"],
+["UE2 · Ostéologie","Repérer scapula et humérus sur des schémas · 1 h"]]},
+{w:1,date:"Samedi 12 décembre",kind:"Indisponible",off:true,tasks:[["Repos / journée prise","Aucune révision prévue. Profite de ta journée."]]},
+{w:1,date:"Dimanche 13 décembre",kind:"Révisions",tasks:[
+["UE2 · Ostéologie","Scapula, humérus, radius et ulna : repérage visuel · 2 h"],
+["UE2 · Physiologie","Commencer la bioénergétique · 1 h 30 à 2 h"]]},
+{w:2,date:"Lundi 14 décembre",kind:"Semaine potentiellement en cours",flex:true,tasks:[
+["UE1 · Football","Lire le cours et repérer le vocabulaire important · 1 h 30"],
+["UE1 · Football","Apprendre et restituer les notions · 1 h"],
+["Marge","Si tu as cours, déplace cette session sur un créneau libre."]]},
+{w:2,date:"Mardi 15 décembre",kind:"Flexible",flex:true,tasks:[
+["UE3 · Texte 1","Lecture lente et active : repérer les idées principales · 1 à 1 h 30"],
+["UE3 · Texte 1","Faire une fiche de synthèse et expliquer le texte à voix haute · 1 à 2 h"]]},
+{w:2,date:"Mercredi 16 décembre",kind:"Flexible",flex:true,tasks:[
+["UE3 · Texte 2","Lecture active et repérage des idées · 1 à 1 h 30"],
+["UE3 · Texte 2","Fiche de synthèse et restitution orale · 1 à 2 h"]]},
+{w:2,date:"Jeudi 17 décembre",kind:"Flexible",flex:true,tasks:[
+["UE3 · Texte 3","Lecture active et repérage des idées · 1 à 1 h 30"],
+["UE3 · Texte 3","Fiche de synthèse et restitution orale · 1 à 2 h"]]},
+{w:2,date:"Vendredi 18 décembre",kind:"Flexible",flex:true,tasks:[
+["UE2 · Physiologie","Bioénergétique : revoir les mécanismes et faire un schéma · 2 h"],
+["UE2 · Réactivation","Reprendre les notions d'ostéologie sans regarder · 1 h"]]},
+{w:2,date:"Samedi 19 décembre",kind:"Indisponible",off:true,tasks:[["Repos / journée prise","Aucune révision prévue."]]},
+{w:2,date:"Dimanche 20 décembre",kind:"Petite session possible",flex:true,tasks:[
+["UE3 · Textes","Revoir les trois fiches et les idées essentielles · 1 h"],
+["UE2 · Physiologie","Petite restitution orale de la bioénergétique · 30 à 45 min"]]},
+{w:3,date:"Lundi 21 décembre",kind:"Révisions",tasks:[
+["UE2 · Physiologie","Bioénergétique : apprendre et expliquer les notions · 2 h"],
+["UE2 · Physiologie","Début du chapitre sur les muscles · 1 à 2 h"]]},
+{w:3,date:"Mardi 22 décembre",kind:"Révisions",tasks:[
+["UE2 · Physiologie","Muscles : poursuivre le cours et faire des schémas · 2 h"],
+["UE2 · Anatomie","Révision active arthrologie et ostéologie · 1 à 2 h"]]},
+{w:3,date:"Mercredi 23 décembre",kind:"Révisions",tasks:[
+["UE2 · Physiologie","Muscles : terminer et restituer sans le cours · 2 h"],
+["UE2 · Entraînement","QCM maison et reprise des points fragiles · 1 à 2 h"]]},
+{w:3,date:"Jeudi 24 décembre",kind:"Repos",off:true,tasks:[["Journée libre","Pas de cours. Profite de Noël."]]},
+{w:3,date:"Vendredi 25 décembre",kind:"Repos",off:true,tasks:[["Journée libre","Pas de cours. Joyeux Noël ❤️"]]},
+{w:3,date:"Samedi 26 décembre",kind:"Optionnel",flex:true,tasks:[
+["UE5 · PPG bien-être","Récupérer les CM manquants et faire la liste des chapitres · 1 h"],
+["UE5 · PPG bien-être","Lecture de repérage d'un premier chapitre · 30 à 45 min"]]},
+{w:3,date:"Dimanche 27 décembre",kind:"Révisions",tasks:[
+["UE5 · PPG bien-être","Rattraper et comprendre les CM manquants · 2 h"],
+["UE5 · PPG bien-être","Faire une fiche des notions essentielles · 1 à 2 h"]]},
+{w:4,date:"Lundi 28 décembre",kind:"Révisions",tasks:[
+["UE5 · PPG bien-être","Apprendre les chapitres et définir les notions importantes · 2 h"],
+["UE5 · PPG bien-être","Restitution orale et questions de cours · 1 à 2 h"]]},
+{w:4,date:"Mardi 29 décembre",kind:"Révisions",tasks:[
+["UE5 · PPG bien-être","Terminer les chapitres et repérer les pièges · 2 h"],
+["UE5 · PPG bien-être","Entraînement et révision des points difficiles · 1 à 2 h"]]},
+{w:4,date:"Mercredi 30 décembre",kind:"Révisions",tasks:[
+["UE1 · Football","Apprendre le cours et les définitions · 2 h"],
+["UE2 · Anatomie / physiologie","QCM et reprise des chapitres fragiles · 1 à 2 h"]]},
+{w:4,date:"Jeudi 31 décembre",kind:"Repos",off:true,tasks:[["Journée libre","Aucune révision. Profite de ton réveillon."]]},
+{w:4,date:"Vendredi 1er janvier",kind:"Repos",off:true,tasks:[["Journée libre","Aucune révision. Bonne année !"]]},
+{w:4,date:"Samedi 2 janvier",kind:"Révisions",tasks:[
+["UE2 · Révision générale","QCM anatomie et physiologie, puis correction · 2 h"],
+["UE3 · Textes","Entraînement à répondre sans les textes · 1 à 2 h"]]},
+{w:4,date:"Dimanche 3 janvier",kind:"Révisions légères",tasks:[
+["UE4 · Révision","Encadrement + culture numérique : rappel des fiches · 1 h 30"],
+["UE5 / UE1","Revoir les notions fragiles · 1 h 30"],
+["Préparation","Préparer les affaires et vérifier les dates exactes des examens."]]},
+{w:5,date:"Lundi 4 janvier",kind:"Veille / révisions légères",tasks:[
+["UE2 · Derniers rappels","Relire les schémas et les fiches, sans nouveau gros chapitre · 1 à 2 h"],
+["Repos","Se coucher à une heure raisonnable et préparer les affaires."]]},
+{w:5,date:"Mardi 5 janvier",kind:"Date possible du CT UE2",flex:true,tasks:[
+["UE2 · CT","Épreuve si ton groupe est convoqué ce jour-là."],
+["Après l'épreuve","Récupération. Ne prévois pas une grosse journée de révisions."]]},
+{w:5,date:"Mercredi 6 janvier",kind:"Selon convocation",flex:true,tasks:[
+["Révisions ciblées","Seulement si ton CT est le 7 : revoir calmement les points fragiles de l'UE2 · 1 à 2 h"],
+["Repos","Garder de l'énergie pour l'épreuve."]]},
+{w:5,date:"Jeudi 7 janvier",kind:"Date possible du CT UE2",flex:true,tasks:[
+["UE2 · CT","Épreuve si ton groupe est convoqué ce jour-là."],
+["Après l'épreuve","Récupération. C2C : à décider selon ta note et ton énergie."]]}
+];
+const labels={0:"Toutes les semaines",1:"Semaine 1 · 7 au 13 décembre",2:"Semaine 2 · 14 au 20 décembre",3:"Semaine 3 · 21 au 27 décembre",4:"Semaine 4 · 28 décembre au 3 janvier",5:"Semaine des partiels · 4 au 7 janvier"};
+let selected=0;
+const key="staps-cap-partiels-v1";
+let checked={};try{checked=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+const schedule=document.getElementById("schedule");
+function render(){
+ schedule.innerHTML="";
+ const visible=days.filter(d=>selected===0||d.w===selected);
+ document.getElementById("weekheading").textContent=labels[selected];
+ document.getElementById("weekhint").textContent=selected===0?"Coche au fur et à mesure":"Avance à ton rythme";
+ visible.forEach((d,di)=>{
+  const card=document.createElement("section");card.className="day";
+  const head=document.createElement("div");head.className="dayhead";
+  const h=document.createElement("div");h.innerHTML="<h3>"+d.date+"</h3><small>"+d.kind+"</small>";
+  const tag=document.createElement("span");tag.className="tag"+(d.off?" off":d.flex?" flex":"");tag.textContent=d.off?"OFF":d.flex?"FLEX":"À FAIRE";
+  head.append(h,tag);card.append(head);
+  const tasks=document.createElement("div");tasks.className="tasks";
+  d.tasks.forEach((t,ti)=>{
+   const id=d.date+"-"+ti;const row=document.createElement("div");row.className="task"+(checked[id]?" done":"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!checked[id];cb.id="c"+di+"-"+ti;
+   cb.addEventListener("change",()=>{checked[id]=cb.checked;localStorage.setItem(key,JSON.stringify(checked));row.classList.toggle("done",cb.checked);updateProgress()});
+   const label=document.createElement("label");label.htmlFor=cb.id;
+   const strong=document.createElement("strong");strong.textContent=t[0];
+   const em=document.createElement("em");em.textContent=t[1];
+   label.append(strong,em);row.append(cb,label);tasks.append(row);
+  });
+  card.append(tasks);schedule.append(card);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ const total=days.reduce((a,d)=>a+d.tasks.length,0);
+ const done=Object.values(checked).filter(Boolean).length;
+ const pct=Math.round(done/total*100);
+ document.getElementById("percent").textContent=pct+" %";
+ document.getElementById("bar").style.width=pct+"%";
+ document.getElementById("donecount").textContent=done+" tâche"+(done>1?"s":"")+" terminée"+(done>1?"s":"");
+ document.getElementById("totalcount").textContent=total+" au total";
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+ selected=Number(b.dataset.week);document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));render();
+}));
+document.getElementById("showall").addEventListener("click",()=>{selected=0;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.week==="0"));render();window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Réinitialiser toutes les cases cochées ?")){checked={};localStorage.removeItem(key);render()}});
+render();
+</script>
+<script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {})); }</script>
+</body></html>
